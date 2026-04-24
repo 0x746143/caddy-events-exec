@@ -1,4 +1,4 @@
-module github.com/mholt/caddy-events-exec
+module github.com/0x746143/caddy-events-exec
 
 go 1.24
 
