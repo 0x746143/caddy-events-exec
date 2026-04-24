@@ -127,13 +127,25 @@ func (eh *Handler) Handle(ctx context.Context, e caddy.Event) error {
 // UnmarshalCaddyfile parses the module's Caddyfile config. Syntax:
 //
 //	exec <command> <args...>
+//	exec foreground <command> <args...>
 func (eh *Handler) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
 	for d.Next() {
-		if !d.NextArg() {
+		args := d.RemainingArgs()
+		if len(args) == 0 {
 			return d.ArgErr()
 		}
-		eh.Command = d.Val()
-		eh.Args = d.RemainingArgs()
+
+		// Optional mode token
+		if args[0] == "foreground" {
+			eh.Foreground = true
+			args = args[1:]
+			if len(args) == 0 {
+				return d.ArgErr()
+			}
+		}
+
+		eh.Command = args[0]
+		eh.Args = args[1:]
 	}
 	return nil
 }
